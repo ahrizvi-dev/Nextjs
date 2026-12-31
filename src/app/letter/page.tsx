@@ -3,13 +3,11 @@ import { useState } from "react";
 import Link from "next/link";
 import { Screen } from "../shared";
 
-const LETTER = `Meri Jaan,
-
-Guzre saal ki sab se achi baat tum thi.
-Meri har thakan tumhari ek muskurahat se utar jati hai.
-Is naye saal mein zyada waqt aur zyada hansi ka wada.
-
-Happy New Year ❤️`;
+const LETTER = `Dear Fajar,
+Another year is here, and before it begins I wanted to say thank you.
+Thank you for the laughs, the long talks and the quiet moments that needed no words. You made ordinary days feel special, and even the hard ones felt lighter with you around.
+I hope 2027 brings you big smiles, good health and every dream you are working for. And I hope I get to be there to cheer for each one.
+Happy New Year, my love 💗`;
 
 export default function Letter() {
   const [open, setOpen] = useState(false);
