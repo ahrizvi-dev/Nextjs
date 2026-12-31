@@ -24,3 +24,65 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+* { box-sizing: border-box; margin: 0; }
+body { background: #0d0b33; color: #fff6e9; font-family: Georgia, serif; }
+main { min-height: 100dvh; display: grid; place-items: center; padding: 24px; text-align: center; position: relative; overflow: hidden;
+  background: linear-gradient(#0d0b33, #2c2580 45%, #6b5fd0 80%, #a58ad8); }
+section { position: relative; z-index: 1; max-width: 34rem; display: grid; gap: 24px; justify-items: center; }
+h1 { font-size: clamp(2rem, 9vw, 3.4rem); line-height: 1.15; }
+h2 { font-size: clamp(1.5rem, 6.5vw, 2.3rem); line-height: 1.4; font-weight: normal; animation: in 0.8s ease both; }
+.clock { font-size: 3rem; color: #ffc857; font-variant-numeric: tabular-nums; }
+button { font: inherit; font-size: 1.15rem; padding: 14px 44px; border: 0; border-radius: 999px; background: #ffc857; color: #1b1446; cursor: pointer; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.star { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; animation: twinkle 3s ease-in-out infinite; }
+.arch { width: min(100%, 360px); gap: 12px; padding: 64px 28px 28px; border-radius: 180px 180px 28px 28px;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); backdrop-filter: blur(6px); }
+.arch h1 { font-size: 2.2rem; }
+.display { width: 100%; height: 52px; line-height: 52px; border-radius: 14px; border: 1px solid rgba(255,255,255,.35); background: rgba(13,11,51,.35); font-size: 2rem; letter-spacing: 8px; }
+.error { min-height: 1.3em; color: #ffd0dc; font-size: .95rem; }
+.keys { display: grid; grid-template-columns: repeat(3, 62px); gap: 10px; }
+.arch button { background: rgba(255,255,255,.2); color: #fff; padding: 12px 32px; }
+.arch .keys button { width: 62px; height: 52px; padding: 0; font-size: 1.05rem; }
+
+.firework { position: absolute; width: 6px; height: 6px; border-radius: 50%; opacity: 0; animation: burst 2.6s ease-out infinite;
+  box-shadow: 0 -60px, 42px -42px, 60px 0, 42px 42px, 0 60px, -42px 42px, -60px 0, -42px -42px; }
+@keyframes twinkle { 50% { opacity: 0.2; } }
+@keyframes burst { 0% { transform: scale(0); opacity: 1; } 70% { opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
+@keyframes in { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .firework { display: none; } h2, .star { animation: none; } }
+
+.garden { place-items: start center; padding-top: 170px; cursor: pointer; }
+.garden section { gap: 16px; }
+.for { font-size: 2rem; }
+.count { font-size: 1.6rem; }
+button.soft { background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+.stem { position: absolute; bottom: 0; width: 6px; border-radius: 6px; background: linear-gradient(#a8e6c9, #4f9d8a); pointer-events: none; transform-origin: bottom center; animation: rise 1.4s ease-out both, sway 4s ease-in-out infinite alternate; }
+.stem:nth-of-type(even) { animation-duration: 1.4s, 5.2s; }
+.bloom { position: absolute; top: 0; left: 3px; translate: -50% -50%; animation: pop .7s ease-out both; }
+.bloom b { position: absolute; inset: 22%; border-radius: 50%; background: currentColor; opacity: .85; }
+.bloom::after { content: ""; position: absolute; inset: 38%; border-radius: 50%; background: #ffd36b; z-index: 1; }
+@keyframes rise { from { height: 0; } }
+@keyframes pop { from { scale: 0; } }
+@keyframes sway { from { rotate: -3deg; } to { rotate: 3deg; } }
+@media (prefers-reduced-motion: reduce) { .stem { animation: rise 1.4s ease-out both; } }
+
+.page { padding-bottom: 100px; }
+.page section { width: 100%; justify-items: center; }
+.bar { position: fixed; bottom: 16px; left: 50%; translate: -50% 0; z-index: 5; display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 99px; background: rgba(255,255,255,.15); }
+.bar button { font-size: .9rem; padding: 8px 16px; background: rgba(255,255,255,.25); color: #fff; }
+.bar button:disabled { opacity: .4; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.4); }
+.dot.on { background: #ffd36b; }
+.pill { padding: 10px 28px; border-radius: 99px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.18); color: #fff; text-decoration: none; }
+.photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.photos img { width: 100%; aspect-ratio: 3/4; object-fit: cover; background: #fff; padding: 8px 8px 28px; animation: in .8s ease both; }
+button.envelope { width: 240px; height: 150px; border-radius: 8px; font-size: 2.5rem; color: #c2367a; background: linear-gradient(160deg, #ffd3e8 50%, #f7b6d2 50%); }
+.paper { white-space: pre-line; text-align: left; padding: 28px; border-radius: 6px; background: #fffaf0; color: #33264d; font-size: 1.2rem; line-height: 1.6; animation: in .8s ease both; }
+button.song { display: flex; justify-content: space-between; width: min(100%, 360px); border-radius: 16px; padding: 16px 20px; background: rgba(255,255,255,.18); color: #fff; }
+.heart { font-size: 4rem; color: #ff8fc0; animation: beat 1.2s infinite; }
+.float { position: fixed; bottom: -40px; color: #ffb3d4; pointer-events: none; animation: up 8s linear infinite; }
+@keyframes beat { 50% { scale: 1.2; } }
+@keyframes up { to { translate: 0 -110vh; opacity: 0; } }
+@keyframes in { from { opacity: 0; translate: 0 16px; } }
